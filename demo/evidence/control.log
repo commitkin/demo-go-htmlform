@@ -1,0 +1,11 @@
+Local passing control
+
+Consumer: go-htmlform a830ecec0831c01e6f0a8fa3695fdd83e4060898 source and unchanged original handler_test.go.
+Command: go test -v -run '^TestHandler_POST$' .
+Toolchain: Go 1.27.5 darwin/arm64.
+Producer candidate source: go-fs b15cb0ad5f3216122e20ac5984d2ac7bdbf8e5f8, packaged as a module ZIP after excluding only upstream workspace files, unrelated workflows and Dependabot configuration.
+ZIP SHA-256: 29eafd172532e5ab894f946e2efa768e4e2adee16265f6e31cd417a53f35c242
+Extracted module content hash: h1:AEr8WVMsEYHCAXzUw3wv9C/RFxuluQLXAbSoDpT2Nuo=
+Unrelated dependency fingerprint: fe88fba62bdd24124285d96e83b1229dd3dbc23b89a85cfb47f8c90d04d1e4e2
+
+Applied only go-htmlform PR #1's handler change: call multipartfs.NewFromRequest and register the result with fs.Register. The original focused test passed. This control is local and separate from the hosted comparison.

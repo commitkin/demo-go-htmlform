@@ -1,0 +1,12 @@
+Independent local replay
+
+Consumer source: a830ecec0831c01e6f0a8fa3695fdd83e4060898. Command: go test -v -run '^TestHandler_POST$' .
+Toolchain: Go 1.27.5 darwin/arm64. The producer ZIP was extracted into a new absolute directory for every attempt, its content hash was checked, and the selected module path was printed by go list.
+
+Base parent ac648b577177f7a24b3dae3202d18809b7a70109: one passing test.
+Candidate b15cb0ad5f3216122e20ac5984d2ac7bdbf8e5f8: two independent attempts, both compile failures at ./handler.go:539:29 with undefined: multipartfs.FromRequestForm.
+Control: one passing test with candidate ZIP unchanged and only the handler constructor plus fs.Register adaptation from go-htmlform PR #1.
+
+Final exact candidate ZIP SHA-256: 29eafd172532e5ab894f946e2efa768e4e2adee16265f6e31cd417a53f35c242
+Final extracted content hash: h1:AEr8WVMsEYHCAXzUw3wv9C/RFxuluQLXAbSoDpT2Nuo=
+Consumer go.mod and go.sum stayed byte-identical across all four fresh local attempts. The 57 unrelated selected modules shared fingerprint fe88fba62bdd24124285d96e83b1229dd3dbc23b89a85cfb47f8c90d04d1e4e2.

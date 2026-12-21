@@ -1,0 +1,21 @@
+Commitkin downstream comparison
+
+Producer PR: https://github.com/commitkin/demo-go-fs-multipart/pull/1
+Commitkin check: https://github.com/commitkin/demo-go-fs-multipart/pull/1/checks?check_run_id=156653398989
+App: 2043789
+Comparison: 01a297d2-7b77-702f-bd93-eacd89855cea
+Execution: 01a297d2-bd90-7dbd-8f7c-6202abd6acfa
+Workflow: https://github.com/commitkin/demo-go-htmlform/actions/runs/50765036742
+Workflow execution head: 2251a7181484ccde804d91eb01c191cb1d55dbb4
+
+Producer comparison: 4ac9a7f642c59d904f98bd7e7d572a880c864c0b -> 35f52b9ca089b09100eebd4df3df536e9f35a362
+PR head: ab12af22e9bdc03652e7bcdbe2efa5fd41ff4775
+Consumer execution revision: 2251a7181484ccde804d91eb01c191cb1d55dbb4
+Command: go test -run '^TestHandler_POST$' .
+
+Hosted outcome: regression / candidate_failed
+Base: one test passed; producer artifact and installed artifact SHA-256 6677c92f5995a38a26123c8573612f574234f71b30702b9684c74973fc79fce5; selected version v1.0.0-beta.1.
+Candidate: one test package failed to build; producer artifact and installed artifact SHA-256 29eafd172532e5ab894f946e2efa768e4e2adee16265f6e31cd417a53f35c242; selected version v1.0.0-beta.1.
+Diagnostic: ./handler.go:539:29: undefined: multipartfs.FromRequestForm
+Unrelated dependency fingerprint on both sides: fe88fba62bdd24124285d96e83b1229dd3dbc23b89a85cfb47f8c90d04d1e4e2.
+Runner: Go 1.27.5, linux/amd64. One base test attempt and one candidate build attempt; no retry was recorded.
