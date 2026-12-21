@@ -1,12 +1,10 @@
-Independent local replay
+Independent local replay using the exact producer ZIPs loaded by hosted comparison
 
-Consumer source: a830ecec0831c01e6f0a8fa3695fdd83e4060898. Command: go test -v -run '^TestHandler_POST$' .
-Toolchain: Go 1.27.5 darwin/arm64. The producer ZIP was extracted into a new absolute directory for every attempt, its content hash was checked, and the selected module path was printed by go list.
+Consumer source: go-htmlform a830ecec0831c01e6f0a8fa3695fdd83e4060898. Command: go test -v -run '^TestHandler_POST$' .
+Toolchain: Go 1.27.5 darwin/arm64. Each attempt extracted the producer ZIP into a new absolute directory, checked the extracted content hash, ran go mod verify, and used go list -deps -test to confirm the loaded module directory.
 
-Base parent ac648b577177f7a24b3dae3202d18809b7a70109: one passing test.
-Candidate b15cb0ad5f3216122e20ac5984d2ac7bdbf8e5f8: two independent attempts, both compile failures at ./handler.go:539:29 with undefined: multipartfs.FromRequestForm.
-Control: one passing test with candidate ZIP unchanged and only the handler constructor plus fs.Register adaptation from go-htmlform PR #1.
+Base parent ac648b577177f7a24b3dae3202d18809b7a70109: one passing test. ZIP SHA-256 6677c92f5995a38a26123c8573612f574234f71b30702b9684c74973fc79fce5; extracted content hash h1:U+41nN9yq2PvVLf4bB7/OqGLyagIPR5ZIHa7R7/KfW8=.
+Candidate b15cb0ad5f3216122e20ac5984d2ac7bdbf8e5f8: two independent attempts, both failed compilation at ./handler.go:539:29 with undefined: multipartfs.FromRequestForm. ZIP SHA-256 29eafd172532e5ab894f946e2efa768e4e2adee16265f6e31cd417a53f35c242; extracted content hash h1:AEr8WVMsEYHCAXzUw3wv9C/RFxuluQLXAbSoDpT2Nuo=.
+Control: one passing test with that exact candidate ZIP unchanged and only go-htmlform PR #1's constructor plus fs.Register handler change.
 
-Final exact candidate ZIP SHA-256: 29eafd172532e5ab894f946e2efa768e4e2adee16265f6e31cd417a53f35c242
-Final extracted content hash: h1:AEr8WVMsEYHCAXzUw3wv9C/RFxuluQLXAbSoDpT2Nuo=
-Consumer go.mod and go.sum stayed byte-identical across all four fresh local attempts. The 57 unrelated selected modules shared fingerprint fe88fba62bdd24124285d96e83b1229dd3dbc23b89a85cfb47f8c90d04d1e4e2.
+Consumer go.mod SHA-256 a2dddb099aa5f2fa8afae5c35370e035a02e394f17020fc4d21c17da09fe9c46 and go.sum SHA-256 0c4e4464489d4c341a0c7fe404aab9aced842e2644e03201fdd871260af15b10 remained byte-identical across final attempts. The 57 unrelated selected modules shared fingerprint fe88fba62bdd24124285d96e83b1229dd3dbc23b89a85cfb47f8c90d04d1e4e2.
